@@ -1,0 +1,77 @@
+<html>
+<head>
+<title>FeladatokTest.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+FeladatokTest.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">hu</span><span class="s2">.</span><span class="s1">szamalk</span><span class="s2">.</span><span class="s1">model</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">junit</span><span class="s2">.</span><span class="s1">jupiter</span><span class="s2">.</span><span class="s1">api</span><span class="s2">.</span><span class="s1">Assertions</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">junit</span><span class="s2">.</span><span class="s1">jupiter</span><span class="s2">.</span><span class="s1">api</span><span class="s2">.</span><span class="s1">BeforeAll</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">junit</span><span class="s2">.</span><span class="s1">jupiter</span><span class="s2">.</span><span class="s1">api</span><span class="s2">.</span><span class="s1">BeforeEach</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">junit</span><span class="s2">.</span><span class="s1">jupiter</span><span class="s2">.</span><span class="s1">api</span><span class="s2">.</span><span class="s1">Test</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">ArrayList</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+
+<span class="s0">import static </span><span class="s1">org</span><span class="s2">.</span><span class="s1">junit</span><span class="s2">.</span><span class="s1">jupiter</span><span class="s2">.</span><span class="s1">api</span><span class="s2">.</span><span class="s1">Assertions</span><span class="s2">.*;</span>
+
+<span class="s0">class </span><span class="s1">FeladatokTest </span><span class="s2">{</span>
+    <span class="s1">Szavak szavak</span><span class="s2">;</span>
+
+  <span class="s3">/*  @BeforeAll 
+    static void feltolt(){ 
+        szavak = new ArrayList&lt;&gt;(); 
+        //beolvasás, teszt adattal feltölés 
+    }*/</span>
+
+    <span class="s1">@BeforeEach</span>
+    <span class="s0">void </span><span class="s1">setUp</span><span class="s2">() {</span>
+        <span class="s1">szavak </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Szavak</span><span class="s2">();</span>
+        <span class="s1">szavak</span><span class="s2">.</span><span class="s1">setSzavak</span><span class="s2">(</span><span class="s4">&quot;Indul a görög a a aludni.&quot;</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Test</span>
+    <span class="s0">void </span><span class="s1">szavakSzama</span><span class="s2">() {</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Test</span>
+    <span class="s0">void </span><span class="s1">leghosszabbSzoIndexe</span><span class="s2">() {</span>
+        <span class="s1">Assertions</span><span class="s2">.</span><span class="s1">assertEquals</span><span class="s2">(</span><span class="s5">5</span><span class="s2">, </span><span class="s1">szavak</span><span class="s2">.</span><span class="s1">getLeghosszabbSzo</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Test</span>
+    <span class="s0">void </span><span class="s1">betukSzama</span><span class="s2">() {</span>
+        <span class="s1">Assertions</span><span class="s2">.</span><span class="s1">assertEquals</span><span class="s2">(</span><span class="s5">25</span><span class="s2">, </span><span class="s1">szavak</span><span class="s2">.</span><span class="s1">getMennyiBetu</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Test</span>
+    <span class="s0">void </span><span class="s1">csere</span><span class="s2">() {</span>
+        <span class="s1">szavak</span><span class="s2">.</span><span class="s1">doCsere</span><span class="s2">(</span><span class="s5">5</span><span class="s2">);</span>
+        <span class="s1">Assertions</span><span class="s2">.</span><span class="s1">assertEquals</span><span class="s2">(</span><span class="s4">&quot;.ludnia&quot;</span><span class="s2">, </span><span class="s1">szavak</span><span class="s2">.</span><span class="s1">getSzavak</span><span class="s2">()[</span><span class="s5">5</span><span class="s2">]);</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Test</span>
+    <span class="s0">void </span><span class="s1">egyformaSzavak</span><span class="s2">() {</span>
+        <span class="s1">Assertions</span><span class="s2">.</span><span class="s1">assertEquals</span><span class="s2">(</span><span class="s0">true</span><span class="s2">, </span><span class="s1">szavak</span><span class="s2">.</span><span class="s1">getVanEgyformaSzo</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Test</span>
+    <span class="s0">void </span><span class="s1">betuStatisztika</span><span class="s2">() {</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

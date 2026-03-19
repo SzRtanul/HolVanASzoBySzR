@@ -3,14 +3,30 @@ package hu.szamalk.model;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 
 public class Szavak {
-    String filename;
-    String[] szavak;
+    private String filename;
+    private String[] szavak;
 
     public Szavak(){
         filename = "";
         szavak = new String[0];
+    }
+
+    public String getFilename() {
+        return filename;
+    }
+
+    public void setFilename(String filename) {
+        this.filename = filename;
+    }
+
+    public void setSzavak(String[] szavak) {
+        this.szavak = szavak.clone();
     }
 
     public boolean load(){
@@ -23,10 +39,15 @@ public class Szavak {
 
         }
         if(!st.isEmpty()){
-            st = st.replaceAll("\n", "");
-            this.szavak = st.split(" ");
+            setSzavak(st);
         }
         return both;
+    }
+
+    public boolean setSzavak(String bst){
+        String st = bst.replaceAll("\n", "");
+        this.szavak = st.split(" ");
+        return true;
     }
 
     public String[] getSzavak(){
@@ -56,10 +77,12 @@ public class Szavak {
     }
 
     public boolean doCsere(int szo){
+        System.out.println("Kr: " + szavak[szo].length()
+        );
         boolean both = szo > -1 && szo < szavak.length && szavak[szo].length() > 2;
         if(both){
-            String sz = szavak[szo];
-            szavak[szo] = sz.charAt(sz.length()-1) + sz.substring(1, sz.length()-2) + sz.charAt(0);
+            String sz = this.szavak[szo];
+            this.szavak[szo] = sz.charAt(sz.length()-1) + sz.substring(1, sz.length()-1) + sz.charAt(0);
         }
         return both;
     }
@@ -77,12 +100,48 @@ public class Szavak {
     public int getMennyiBetu(){
         int ossz = 0;
         for(int i = 0; i < szavak.length; i++){
-            ossz += szavak[i].length();
+            ossz += szavak[i].length()+1;
         }
-        return ossz;
+        return szavak.length > 0 ? ossz-1 : ossz;
     }
 
     public int getMennyiBetu(int szo){
         return szo > -1 && szo < szavak.length ? szavak[szo].length() : -1;
+    }
+
+    public Set<Character> getBetuSzoban(int szo){
+        boolean both = szo >-1 && szo < szavak.length;
+        if(!both) return null;
+        Set<Character> ch = new HashSet<>();
+        for(int i = 0; i < szavak[szo].length(); i++){
+            ch.add(szavak[szo].charAt(i));
+        }
+        return ch;
+    }
+
+    public Map<Character, Integer> getMelyikbolHanySzoban(int szo){
+        var ch = getBetuSzoban(szo);
+        if(ch == null) return null;
+        Map<Character, Integer> mch = new HashMap<>();
+        for(Character c : ch){
+            mch.put(c, 0);
+        }
+        for(int i = 0; i < szavak[szo].length(); i++){
+            char sps = szavak[szo].charAt(i);
+            mch.put(sps, mch.get(sps)+1);
+        }
+        return mch;
+    }
+
+    public Map<Character, Integer> getMelyikbolHanySzovegben(){
+        Set<Character> ch = new HashSet<>();
+        Map<Character, Integer> mch = new HashMap<>();
+        for(int i = 0; i < szavak.length; i++){
+            for(Map.Entry<Character, Integer> c : getMelyikbolHanySzoban(i).entrySet()){
+                if(!ch.add(c.getKey())) mch.put(c.getKey(), 0);
+                else mch.put(c.getKey(), mch.get(c.getKey()) + c.getValue());
+            }
+        }
+        return mch;
     }
 }

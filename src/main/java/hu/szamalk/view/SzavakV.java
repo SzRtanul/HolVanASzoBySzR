@@ -31,11 +31,11 @@ public class SzavakV {
         System.out.println((van ? "Van" : "Nincs") + " egyforma szó a szövegben.");
     }
 
-    public void HanyfeleBetuSzovegben(){
+    public void f6_MibolMennyiBetuSzovegben(){
 
     }
 
-    public void HanyfeleBetuAdottSzoban(){
+    public void f6_MibolMennyiBetuAdottSzoban(){
 
     }
 }
